@@ -28,6 +28,7 @@ When this skill package is a Git checkout, keep it self-updating and fork-aware.
    - Use the game script root such as `game/`, `assets/x-game/`, or another decompiled script directory.
    - Exclude `tl/` translation folders, Ren'Py engine/common scripts, generated outputs, caches, and unrelated support folders unless project rules prove they contain story-visible text.
    - If `.rpy` files are missing, decompile first with the available project tooling; this skill starts after readable `.rpy` files exist.
+   - For Android APK extraction layouts that expose game scripts as `assets/x-game/*.rpyc`, `python -m rpycdec decompile <x-game-dir> --output <decompiled-dir>` is a practical fallback when no project-specific decompiler is present.
 
 2. Learn project-specific translation rules before exporting text.
    - Inspect character definitions, narrator usage, protagonist name variables, thought speakers, `what_prefix`/`what_suffix`, `extend`, `menu`, centered text, phone/message helpers, and screen text that is actually story-visible.
@@ -51,6 +52,7 @@ python <skill-dir>/scripts/renpy_translation_units.py export --source-dir <scrip
    - The translator may call the user's own local or remote model. Keep cost down by sending compact JSONL batches, not full scripts or full story dumps.
    - Preserve `id`, `source`, file metadata, `[variables]`, `{tags}`, escaped characters, and any untranslated code-like tokens. Fill `translation` only.
    - Keep spoken dialogue and inner thoughts distinct in the prompt context. Thought-mode lines can be translated naturally, but must not lose their thought status in metadata.
+   - For models that repeatedly translate placeholders such as `[sister]` or `{i}`, temporarily mask preservation tokens before the model call and restore them before audit; never trust prompting alone when audit shows systematic token drift.
 
 5. Audit translated JSONL before applying.
 
