@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ren'Py Story Translator"
+  short_description: "Translate player-visible Ren'Py narrative strings from original .rpy files without translating code"
+  default_prompt: "Use $translate-renpy-story to inspect original Ren'Py .rpy files, learn project-specific translation rules, export player-visible narrative translation units, hand them to my model-backed translator, audit preserved variables/tags, and apply translated strings without translating code."
