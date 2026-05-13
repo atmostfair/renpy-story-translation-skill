@@ -77,6 +77,7 @@ python <skill-dir>/scripts/renpy_translation_units.py apply --source-dir <script
    - Search translated overlays for leaked English, broken `[variables]`, missing `{tags}`, resource-like translated strings, and translator commentary.
    - If Ren'Py SDK or project build tooling is available, run the game's compile/check path before delivery.
    - Inspect samples from dialogue, thoughts, menus, messages, and any custom helper type included by the rules.
+   - For Android APK extraction layouts, compile translated `.rpy` files with the matching Ren'Py SDK before repackaging. Replace only the game `.rpyc` entries under `assets/x-game/`, remove stale script-analysis cache entries such as `assets/x-game/x-cache/x-bytecode-*.rpyb`, `x-pyanalysis.rpyb`, and `x-screens.rpyb`, then zipalign and sign the APK with `apksigner`. Verify the final APK by comparing packaged `.rpyc` hashes against the compiled outputs, running `apksigner verify`, and decompiling at least a small sample from the signed APK to confirm translated text is present.
 
 ## Bundled Resources
 
